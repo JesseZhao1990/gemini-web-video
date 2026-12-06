@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-web-video"
+version = "0.1.0"
+description = "CDP-based automation, MCP server, and CLI for Gemini Web video generation"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.48.0",
+    "mcp>=2.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+gemini-web-video = "gemini_web_video.cli:main"
+gemini-web-video-mcp = "gemini_web_video.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
